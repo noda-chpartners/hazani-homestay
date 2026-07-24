@@ -1,0 +1,18 @@
+---
+interface Props {
+  eyebrow: string;
+  lines: string[];
+  lead?: string;
+  light?: boolean;
+}
+
+const { eyebrow, lines, lead, light = false } = Astro.props;
+---
+
+<div class:list={['section-heading', { 'section-heading--light': light }]}>
+  <span class="section-heading__eyebrow">{eyebrow}</span>
+  <h2 class="section-heading__title">
+    {lines.map((line) => <span class="section-heading__line">{line}</span>)}
+  </h2>
+  {lead && <p class="section-heading__lead">{lead}</p>}
+</div>

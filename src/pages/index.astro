@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Rooms from '../components/Rooms.astro';
+import StayGuide from '../components/StayGuide.astro';
+import Gallery from '../components/Gallery.astro';
+import Access from '../components/Access.astro';
+import Contact from '../components/Contact.astro';
+
+const title = 'Hazani Homestay | 東京・高砂のホームステイ';
+const description = '東京都葛飾区高砂にあるHazani Homestay。3つの客室、最大10名まで相談可能なホームステイです。';
+---
+
+<BaseLayout {title} {description}>
+  <Header />
+  <main class="site-main">
+    <Hero />
+    <About />
+    <Rooms />
+    <StayGuide />
+    <Gallery />
+    <Access />
+    <Contact />
+  </main>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import ScrollTrigger from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTimeline
+      .from('.hero__kicker', { y: 18, opacity: 0, duration: 0.7 })
+      .from('.hero__title-line', { yPercent: 110, opacity: 0, duration: 1.05, stagger: 0.12 }, '-=0.45')
+      .from('.hero__message-line', { y: 18, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.55')
+      .from('.hero__facts', { y: 16, opacity: 0, duration: 0.6 }, '-=0.35');
+
+    gsap.to('.hero__media', {
+      yPercent: 13,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+      },
+    });
+
+    gsap.utils.toArray<HTMLElement>('.section-heading').forEach((heading) => {
+      gsap.from(heading.children, {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: heading,
+          start: 'top 82%',
+          once: true,
+        },
+      });
+    });
+
+    const revealGroups = [
+      '.about__story',
+      '.about__floors',
+      '.rooms__grid',
+      '.rooms__capacity',
+      '.guide__layout',
+      '.guide__details',
+      '.gallery__track',
+      '.gallery__botanical',
+      '.access__main',
+      '.access__notes',
+      '.contact__inner',
+    ];
+
+    revealGroups.forEach((selector) => {
+      const element = document.querySelector(selector);
+      if (!element) return;
+
+      gsap.from(element, {
+        y: 44,
+        opacity: 0,
+        duration: 0.95,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 86%',
+          once: true,
+        },
+      });
+    });
+
+    gsap.utils.toArray<HTMLElement>('.gallery__image').forEach((image) => {
+      gsap.fromTo(image, { scale: 1.08 }, {
+        scale: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: image,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+    });
+  }
+</script>

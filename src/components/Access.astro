@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import exteriorImage from '../assets/images/exterior-wide-02.png';
+import SectionHeading from './SectionHeading.astro';
+import Icon from './Icon.astro';
+
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=東京都葛飾区高砂7-9-8';
+---
+
+<section class="access site-section" id="access">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Access"
+      lines={['東京・高砂から、', '滞在をはじめる。']}
+      lead="京成高砂駅から徒歩15分。羽田空港・成田空港のどちらからもアクセスできます。"
+    />
+
+    <div class="access__main">
+      <figure class="access__visual">
+        <Image
+          class="access__image"
+          src={exteriorImage}
+          alt="通りから見たHazani Homestayの外観"
+          widths={[640, 960, 1280]}
+          sizes="(max-width: 800px) 92vw, 55vw"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+      </figure>
+
+      <div class="access__info">
+        <div class="access-row">
+          <div class="access-row__icon"><Icon name="pin" size={20} /></div>
+          <div class="access-row__body">
+            <span class="access-row__label">Address</span>
+            <p class="access-row__text">
+              〒125-0054<br />
+              東京都葛飾区高砂7-9-8
+            </p>
+            <p class="access-row__text access-row__text--en">
+              Takasago 7-9-8, Katsushika-ku<br />
+              125-0054 Tokyo, Japan
+            </p>
+          </div>
+        </div>
+
+        <div class="access-row">
+          <div class="access-row__icon"><Icon name="train" size={20} /></div>
+          <div class="access-row__body">
+            <span class="access-row__label">Nearest station</span>
+            <p class="access-row__text">京成高砂駅から徒歩15分</p>
+          </div>
+        </div>
+
+        <a class="button-link access__map-link" href={mapUrl} target="_blank" rel="noreferrer">
+          Google Mapsで見る
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div class="access__notes">
+      <article class="access-note">
+        <span class="access-note__number">01</span>
+        <div class="access-note__copy">
+          <h3 class="access-note__title">羽田・成田からアクセス可能</h3>
+          <p class="access-note__text">どちらの空港からもお越しいただけます。交通ルートはご予約時にご確認ください。</p>
+        </div>
+      </article>
+      <article class="access-note">
+        <span class="access-note__number">02</span>
+        <div class="access-note__copy">
+          <h3 class="access-note__title">空港送迎は早めにご相談を</h3>
+          <p class="access-note__text">羽田・成田空港への送迎もご相談いただけます。料金はご相談時にご案内します。</p>
+        </div>
+      </article>
+      <article class="access-note">
+        <span class="access-note__number">03</span>
+        <div class="access-note__copy">
+          <h3 class="access-note__title">周辺観光のご相談</h3>
+          <p class="access-note__text">周辺の観光については、ご予定に合わせてオーナーへご相談ください。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .access {
+    background: var(--color-paper);
+  }
+
+  .access__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    align-items: center;
+    gap: clamp(2rem, 7vw, 7rem);
+  }
+
+  .access__visual {
+    margin: 0;
+  }
+
+  .access__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-large);
+    object-fit: cover;
+  }
+
+  .access__info {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .access-row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+  }
+
+  .access-row__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgb(23 34 29 / 16%);
+    border-radius: 50%;
+    color: var(--color-clay);
+  }
+
+  .access-row__body {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .access-row__label,
+  .access-note__number {
+    color: var(--color-clay);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .access-row__text {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .access-row__text--en {
+    color: color-mix(in srgb, var(--color-ink) 58%, transparent);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .access__map-link {
+    justify-self: start;
+    gap: 0.8rem;
+  }
+
+  .access__notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(4rem, 8vw, 7rem);
+    border-top: 1px solid rgb(23 34 29 / 16%);
+  }
+
+  .access-note {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 1rem;
+    padding: 2rem clamp(1rem, 3vw, 2.5rem);
+    border-right: 1px solid rgb(23 34 29 / 16%);
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+  }
+
+  .access-note__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .access-note__text {
+    margin: 0.6rem 0 0;
+    color: color-mix(in srgb, var(--color-ink) 66%, transparent);
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 800px) {
+    .access__main {
+      grid-template-columns: 1fr;
+    }
+
+    .access__info {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .access__map-link {
+      grid-column: 1 / -1;
+    }
+
+    .access__notes {
+      grid-template-columns: 1fr;
+    }
+
+    .access-note,
+    .access-note:first-child,
+    .access-note:last-child {
+      padding: 1.5rem 0;
+      border-right: 0;
+      border-bottom: 1px solid rgb(23 34 29 / 16%);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .access__info {
+      grid-template-columns: 1fr;
+    }
+
+    .access__map-link {
+      grid-column: auto;
+    }
+  }
+</style>

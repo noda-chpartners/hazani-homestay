@@ -1,0 +1,249 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const rooms = [
+  { name: 'Room A', beds: '2 beds', price: '17,500', accent: 'A' },
+  { name: 'Room B', beds: '2 beds', price: '17,500', accent: 'B' },
+  { name: 'Room C', beds: '3 beds', price: '19,500', accent: 'C' },
+];
+---
+
+<section class="rooms site-section site-section--deep" id="rooms">
+  <div class="site-container">
+    <SectionHeading
+      eyebrow="Rooms & Rates"
+      lines={['3つの客室、7つのベッド。']}
+      lead="客室だけがゲストのプライベート空間です。ご予約は最低2部屋・2泊から承ります。"
+      light
+    />
+
+    <div class="rooms__grid">
+      {rooms.map((room) => (
+        <article class="room-card">
+          <div class="room-card__top">
+            <span class="room-card__accent">{room.accent}</span>
+            <span class="room-card__beds">{room.beds}</span>
+          </div>
+          <div class="room-card__bottom">
+            <h3 class="room-card__name">{room.name}</h3>
+            <p class="room-card__price">
+              <span class="room-card__currency">¥</span>
+              <span class="room-card__amount">{room.price}</span>
+            </p>
+            <span class="room-card__price-label">お部屋代</span>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="rooms__capacity">
+      <div class="capacity-block">
+        <span class="capacity-block__value">7</span>
+        <div class="capacity-block__copy">
+          <span class="capacity-block__label">Standard capacity</span>
+          <p class="capacity-block__text">通常の最大宿泊人数</p>
+        </div>
+      </div>
+      <div class="capacity-block">
+        <span class="capacity-block__value">10</span>
+        <div class="capacity-block__copy">
+          <span class="capacity-block__label">Maximum by consultation</span>
+          <p class="capacity-block__text">8〜10名は事前にご相談ください。11名以上は宿泊できません。</p>
+        </div>
+      </div>
+      <div class="rooms__minimum">
+        <span class="rooms__minimum-label">Minimum stay</span>
+        <strong class="rooms__minimum-value">2 rooms / 2 nights</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .rooms {
+    overflow: hidden;
+
+    &::before {
+      position: absolute;
+      top: -16rem;
+      right: -9rem;
+      width: 34rem;
+      height: 34rem;
+      border: 1px solid rgb(255 255 255 / 10%);
+      border-radius: 50%;
+      content: '';
+    }
+  }
+
+  .rooms__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgb(255 255 255 / 18%);
+    border-bottom: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  .room-card {
+    display: grid;
+    min-height: 31rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border-right: 1px solid rgb(255 255 255 / 18%);
+    background: linear-gradient(180deg, rgb(255 255 255 / 2%), rgb(255 255 255 / 0%));
+    transition: background-color 220ms ease;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &:hover {
+      background: rgb(255 255 255 / 5%);
+    }
+  }
+
+  .room-card__top,
+  .room-card__bottom {
+    position: relative;
+    z-index: 1;
+  }
+
+  .room-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .room-card__accent {
+    color: rgb(255 255 255 / 7%);
+    font-family: var(--font-serif);
+    font-size: clamp(8rem, 16vw, 14rem);
+    line-height: 0.78;
+  }
+
+  .room-card__beds,
+  .room-card__price-label,
+  .capacity-block__label,
+  .rooms__minimum-label {
+    color: var(--color-sand);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .room-card__bottom {
+    align-self: end;
+  }
+
+  .room-card__name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3vw, 2.75rem);
+    font-weight: 400;
+  }
+
+  .room-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin: 1.25rem 0 0.35rem;
+  }
+
+  .room-card__currency {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+
+  .room-card__amount {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.4vw, 3.15rem);
+    line-height: 1;
+  }
+
+  .rooms__capacity {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-top: 3rem;
+  }
+
+  .capacity-block {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .capacity-block__value {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    line-height: 1;
+  }
+
+  .capacity-block__copy {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .capacity-block__text {
+    margin: 0;
+    color: rgb(255 255 255 / 68%);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  .rooms__minimum {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid rgb(255 255 255 / 16%);
+    border-radius: 1rem;
+  }
+
+  .rooms__minimum-value {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 900px) {
+    .room-card {
+      min-height: 24rem;
+    }
+
+    .rooms__capacity {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .rooms__minimum {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .rooms__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .room-card {
+      min-height: 17rem;
+      border-right: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 18%);
+    }
+
+    .room-card:last-child {
+      border-bottom: 0;
+    }
+
+    .room-card__accent {
+      font-size: 8rem;
+    }
+
+    .rooms__capacity {
+      grid-template-columns: 1fr;
+    }
+
+    .rooms__minimum {
+      grid-column: auto;
+    }
+  }
+</style>

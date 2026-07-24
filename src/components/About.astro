@@ -1,0 +1,293 @@
+---
+import { Image } from 'astro:assets';
+import entranceImage from '../assets/images/entrance-full.png';
+import gardenImage from '../assets/images/garden-plants.png';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="about site-section" id="about">
+  <div class="site-container">
+    <div class="about__heading">
+      <SectionHeading
+        eyebrow="About Hazani"
+        lines={['同じ家で、ほどよくつながる。', '部屋では、静かにくつろぐ。']}
+        lead="オーナーが2階で暮らす、3階建てのホームステイです。客室はプライバシーを保ち、そのほかの場所はシェア空間としてお過ごしいただきます。"
+      />
+    </div>
+
+    <div class="about__story">
+      <figure class="about__image-wrap about__image-wrap--main">
+        <Image
+          class="about__image"
+          src={entranceImage}
+          alt="植物に囲まれたHazani Homestayの玄関"
+          widths={[480, 720, 960]}
+          sizes="(max-width: 800px) 88vw, 42vw"
+          format="webp"
+          quality={84}
+        />
+        <figcaption class="about__caption">A quiet entrance in Takasago, Tokyo</figcaption>
+      </figure>
+
+      <div class="about__copy">
+        <p class="about__copy-lead">日本語・英語・マレー語・インドネシア語でお話しできます。</p>
+        <p class="about__copy-text">
+          オーナーはイスラム教徒です。この家のルールや文化を互いに尊重しながら、東京での滞在を安心して過ごせるようにお迎えします。
+        </p>
+        <dl class="about__facts">
+          <div class="about__fact">
+            <dt class="about__fact-label">Check in</dt>
+            <dd class="about__fact-value">15:00</dd>
+          </div>
+          <div class="about__fact">
+            <dt class="about__fact-label">Check out</dt>
+            <dd class="about__fact-value">11:00</dd>
+          </div>
+          <div class="about__fact">
+            <dt class="about__fact-label">Open</dt>
+            <dd class="about__fact-value">24 hours</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="about__image-wrap about__image-wrap--sub">
+        <Image
+          class="about__image"
+          src={gardenImage}
+          alt="Hazani Homestayの玄関先に並ぶ植物"
+          widths={[360, 560, 720]}
+          sizes="(max-width: 800px) 60vw, 25vw"
+          format="webp"
+          quality={82}
+          loading="lazy"
+        />
+      </figure>
+    </div>
+
+    <div class="about__floors">
+      <article class="floor-card">
+        <span class="floor-card__number">01</span>
+        <div class="floor-card__body">
+          <h3 class="floor-card__title">Guest rooms</h3>
+          <p class="floor-card__text">1階はゲスト専用の客室フロア。トイレが1か所あります。</p>
+        </div>
+      </article>
+      <article class="floor-card">
+        <span class="floor-card__number">02</span>
+        <div class="floor-card__body">
+          <h3 class="floor-card__title">Shared living</h3>
+          <p class="floor-card__text">2階はオーナーの居住フロア。キッチン・リビング・ダイニング・トイレ・シャワーがあります。</p>
+        </div>
+      </article>
+      <article class="floor-card">
+        <span class="floor-card__number">03</span>
+        <div class="floor-card__body">
+          <h3 class="floor-card__title">Roof & balcony</h3>
+          <p class="floor-card__text">3階にはルーフとバルコニーがあります。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  .about {
+    background:
+      radial-gradient(circle at 92% 16%, rgb(112 132 106 / 13%) 0, transparent 22rem),
+      var(--color-paper);
+  }
+
+  .about__heading {
+    max-width: 64rem;
+  }
+
+  .about__story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.8fr) minmax(12rem, 0.55fr);
+    align-items: end;
+    gap: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .about__image-wrap {
+    margin: 0;
+  }
+
+  .about__image-wrap--main {
+    position: relative;
+  }
+
+  .about__image-wrap--sub {
+    margin-bottom: 4rem;
+  }
+
+  .about__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-large);
+    object-fit: cover;
+  }
+
+  .about__image-wrap--main .about__image {
+    aspect-ratio: 3 / 4;
+  }
+
+  .about__image-wrap--sub .about__image {
+    aspect-ratio: 3 / 4;
+  }
+
+  .about__caption {
+    position: absolute;
+    bottom: 2rem;
+    left: -1.5rem;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-white);
+    box-shadow: 0 12px 40px rgb(23 34 29 / 12%);
+    color: var(--color-deep);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about__copy {
+    padding-bottom: 8rem;
+  }
+
+  .about__copy-lead {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.35rem, 2.4vw, 2.15rem);
+    line-height: 1.6;
+  }
+
+  .about__copy-text {
+    margin: 1.5rem 0 0;
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    font-size: 0.95rem;
+  }
+
+  .about__facts {
+    display: grid;
+    margin: 2.5rem 0 0;
+  }
+
+  .about__fact {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid rgb(23 34 29 / 14%);
+  }
+
+  .about__fact-label,
+  .about__fact-value {
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  .about__fact-label {
+    color: var(--color-moss);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .about__fact-value {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+  }
+
+  .about__floors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: clamp(4rem, 9vw, 8rem);
+    border-top: 1px solid rgb(23 34 29 / 16%);
+  }
+
+  .floor-card {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 1.2rem;
+    padding: 2rem clamp(1rem, 3vw, 2.5rem);
+    border-right: 1px solid rgb(23 34 29 / 16%);
+
+    &:first-child {
+      padding-left: 0;
+    }
+
+    &:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+  }
+
+  .floor-card__number {
+    color: var(--color-clay);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .floor-card__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  .floor-card__text {
+    margin: 0.75rem 0 0;
+    color: color-mix(in srgb, var(--color-ink) 70%, transparent);
+    font-size: 0.86rem;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 900px) {
+    .about__story {
+      grid-template-columns: 1fr 0.8fr;
+    }
+
+    .about__copy {
+      padding-bottom: 3rem;
+    }
+
+    .about__image-wrap--sub {
+      display: none;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .about__story {
+      grid-template-columns: 1fr;
+    }
+
+    .about__image-wrap--main {
+      width: 92%;
+    }
+
+    .about__caption {
+      right: -1rem;
+      bottom: 1rem;
+      left: auto;
+    }
+
+    .about__copy {
+      padding: 1rem 0 0;
+    }
+
+    .about__floors {
+      grid-template-columns: 1fr;
+    }
+
+    .floor-card,
+    .floor-card:first-child,
+    .floor-card:last-child {
+      padding: 1.6rem 0;
+      border-right: 0;
+      border-bottom: 1px solid rgb(23 34 29 / 16%);
+    }
+  }
+</style>

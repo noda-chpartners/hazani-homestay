@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import exteriorTall from '../assets/images/exterior-tall-01.png';
+import entranceDetail from '../assets/images/entrance-detail.png';
+import gardenFront from '../assets/images/garden-front.png';
+import gardenBerries from '../assets/images/garden-berries.png';
+import gardenHarvest from '../assets/images/garden-harvest.png';
+---
+
+<section class="gallery site-section" aria-label="Hazani Homestayの外観と庭">
+  <div class="gallery__intro site-container">
+    <p class="gallery__eyebrow">Scenes from Hazani</p>
+    <p class="gallery__statement">
+      <span class="gallery__statement-line">季節の光と、たくさんの植物。</span>
+      <span class="gallery__statement-line">高砂の住宅街にある、小さな滞在先です。</span>
+    </p>
+  </div>
+
+  <div class="gallery__track">
+    <figure class="gallery__item gallery__item--tall">
+      <Image class="gallery__image" src={exteriorTall} alt="青空の下に立つHazani Homestay" widths={[420, 650]} sizes="34vw" format="webp" quality={82} loading="lazy" />
+    </figure>
+    <figure class="gallery__item gallery__item--wide">
+      <Image class="gallery__image" src={gardenFront} alt="緑に囲まれたHazani Homestayの外観" widths={[520, 800]} sizes="42vw" format="webp" quality={82} loading="lazy" />
+    </figure>
+    <figure class="gallery__item gallery__item--detail">
+      <Image class="gallery__image" src={entranceDetail} alt="木の扉と植物が並ぶ玄関" widths={[360, 560]} sizes="28vw" format="webp" quality={82} loading="lazy" />
+    </figure>
+  </div>
+
+  <div class="gallery__botanical site-container">
+    <figure class="gallery__botanical-item">
+      <Image class="gallery__image" src={gardenBerries} alt="家の脇に実るブラックベリー" widths={[420, 650]} sizes="42vw" format="webp" quality={82} loading="lazy" />
+    </figure>
+    <figure class="gallery__botanical-item gallery__botanical-item--offset">
+      <Image class="gallery__image" src={gardenHarvest} alt="庭で収穫したブラックベリー" widths={[420, 650]} sizes="42vw" format="webp" quality={82} loading="lazy" />
+    </figure>
+  </div>
+</section>
+
+<style lang="scss">
+  .gallery {
+    background: var(--color-paper);
+  }
+
+  .gallery__intro {
+    display: grid;
+    grid-template-columns: 0.35fr 1fr;
+    align-items: start;
+    gap: 2rem;
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+  }
+
+  .gallery__eyebrow {
+    margin: 0.65rem 0 0;
+    color: var(--color-clay);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .gallery__statement {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.7vw, 3.4rem);
+    line-height: 1.35;
+  }
+
+  .gallery__statement-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .gallery__track {
+    display: grid;
+    grid-template-columns: 0.78fr 1.12fr 0.62fr;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 1.6rem);
+    padding-inline: clamp(0.75rem, 2vw, 2rem);
+  }
+
+  .gallery__item,
+  .gallery__botanical-item {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-large);
+  }
+
+  .gallery__item--tall .gallery__image {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery__item--wide .gallery__image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery__item--detail .gallery__image {
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .gallery__botanical {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 3vw, 3rem);
+    margin-top: clamp(5rem, 10vw, 9rem);
+  }
+
+  .gallery__botanical-item {
+    width: 82%;
+  }
+
+  .gallery__botanical-item--offset {
+    justify-self: end;
+    margin-top: 7rem;
+  }
+
+  .gallery__botanical-item .gallery__image {
+    aspect-ratio: 3 / 4;
+  }
+
+  @media (max-width: 680px) {
+    .gallery__intro {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .gallery__statement {
+      font-size: clamp(1.25rem, 6.2vw, 2rem);
+    }
+
+    .gallery__track {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .gallery__item--detail {
+      display: none;
+    }
+
+    .gallery__botanical {
+      gap: 1rem;
+    }
+
+    .gallery__botanical-item {
+      width: 100%;
+    }
+
+    .gallery__botanical-item--offset {
+      margin-top: 3rem;
+    }
+  }
+</style>
