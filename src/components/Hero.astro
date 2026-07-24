@@ -93,9 +93,10 @@ import Icon from './Icon.astro';
   .hero__title {
     display: grid;
     width: fit-content;
+    max-width: 100%;
     margin: 0;
     font-family: var(--font-serif);
-    font-size: clamp(3.6rem, 10.7vw, 10rem);
+    font-size: clamp(3.2rem, 9.5vw, 9rem);
     font-weight: 400;
     letter-spacing: -0.055em;
     line-height: 0.82;
@@ -113,10 +114,10 @@ import Icon from './Icon.astro';
   .hero__message {
     display: grid;
     gap: 0.2rem;
-    max-width: 34rem;
+    max-width: min(34rem, 100%);
     margin: clamp(2rem, 4vw, 3.5rem) 0 0;
     font-family: var(--font-serif);
-    font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+    font-size: clamp(0.9rem, 1.55vw, 1.2rem);
     line-height: 1.8;
   }
 
@@ -177,12 +178,16 @@ import Icon from './Icon.astro';
     }
 
     .hero__title {
-      font-size: clamp(3.3rem, 15vw, 6rem);
+      font-size: clamp(2.85rem, 12.5vw, 5.25rem);
       line-height: 0.88;
     }
 
     .hero__title-line--indent {
-      margin-left: clamp(1.25rem, 8vw, 4rem);
+      margin-left: clamp(0.9rem, 5.5vw, 3rem);
+    }
+
+    .hero__message-line {
+      white-space: normal;
     }
 
     .hero__facts {
@@ -212,11 +217,15 @@ import Icon from './Icon.astro';
     }
 
     .hero__title {
-      font-size: clamp(3rem, 17vw, 5.25rem);
+      font-size: clamp(2.5rem, 13.5vw, 4.25rem);
+    }
+
+    .hero__title-line--indent {
+      margin-left: clamp(0.6rem, 4vw, 1.5rem);
     }
 
     .hero__message {
-      font-size: clamp(0.79rem, 3.7vw, 0.98rem);
+      font-size: clamp(0.82rem, 3.4vw, 0.95rem);
     }
 
     .hero__facts {
