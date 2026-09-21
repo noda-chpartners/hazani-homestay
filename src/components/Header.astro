@@ -53,6 +53,16 @@ const navItems = [
       <div class="mobile-menu__contact">
         <span class="mobile-menu__contact-label">Telephone</span>
         <a class="mobile-menu__contact-link" href="tel:09017782009">090-1778-2009</a>
+        <span class="mobile-menu__contact-label">WhatsApp</span>
+        <a
+          class="mobile-menu__contact-link mobile-menu__contact-link--whatsapp"
+          href="https://wa.me/819017782009"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="whatsapp" size={22} />
+          Message on WhatsApp
+        </a>
       </div>
   </div>
 </div>
@@ -332,11 +342,26 @@ const navItems = [
     background: rgb(255 255 255 / 6%);
   }
 
+  .mobile-menu__contact-label + .mobile-menu__contact-label,
+  .mobile-menu__contact-link + .mobile-menu__contact-label {
+    margin-top: 0.85rem;
+  }
+
   .mobile-menu__contact-link {
     color: var(--color-white);
     font-family: var(--font-serif);
     font-size: 1.5rem;
     text-decoration: none;
+  }
+
+  .mobile-menu__contact-link--whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
   @media (max-width: 920px) {
